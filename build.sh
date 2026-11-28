@@ -7,7 +7,7 @@ HERE=$(cygpath -m "$(pwd)" 2>/dev/null || pwd)
 ROOT=$HERE/work
 SRC=$ROOT/src/protobuf-$VERSION
 PREFIX=$ROOT/protobuf-$VERSION
-ARCHIVE=$HERE/protobuf-$VERSION-$PLATFORM.tar.gz
+ARCHIVE=protobuf-$VERSION-$PLATFORM.tar.gz
 
 git clone -q --depth 1 --branch "v$VERSION" https://github.com/protocolbuffers/protobuf.git "$SRC"
 ABSL_VERSION=$(sed -n 's/^set(abseil-cpp-version "\(.*\)")/\1/p' "$SRC/cmake/dependencies.cmake")
@@ -43,7 +43,8 @@ for CONFIG in "${CONFIGS[@]}"; do
 done
 
 touch "$PREFIX/.laika-deps-ok"
-tar -czf "$ARCHIVE" -C "$PREFIX" .
+# relative paths: GNU tar on Windows reads D:/ as a remote host
+tar -czf "$ARCHIVE" -C "work/protobuf-$VERSION" .
 
 # description: build protobuf <version> with abseil and pack the install for one platform.
 #
